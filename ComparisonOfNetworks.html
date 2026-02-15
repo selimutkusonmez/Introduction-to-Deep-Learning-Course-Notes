@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning Models Comparison</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .table-container {
+            overflow-x: auto; /* Mobil uyumluluk için yatay kaydırma */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        thead {
+            background-color: #009879;
+            color: #ffffff;
+        }
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #dddddd;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        th {
+            font-weight: bold;
+            font-size: 1.1em;
+            white-space: nowrap;
+        }
+        tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        tr:last-of-type td {
+            border-bottom: 2px solid #009879;
+        }
+        strong {
+            color: #333;
+            font-weight: 700;
+        }
+        .model-name {
+            font-weight: bold;
+            color: #009879;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Model Name<br><span style="font-size:0.8em; font-weight:normal">(Short & Long)</span></th>
+                <th>Use Cases<br><span style="font-size:0.8em; font-weight:normal">(Typical Applications)</span></th>
+                <th>Depth & Complexity</th>
+                <th>Ease of Use<br><span style="font-size:0.8em; font-weight:normal">(Training & Implementation)</span></th>
+                <th>Key Features & Mechanisms</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="model-name">ANN</span><br>(Artificial Neural Network)</td>
+                <td>Tabular data classification, regression tasks, simple pattern recognition, foundational building block for other architectures.</td>
+                <td><strong>Varies (Usually Shallow/Moderate):</strong> Often consists of an input, a few hidden layers, and an output layer (Multilayer Perceptron - MLP).</td>
+                <td><strong>Relatively Easy:</strong> Straightforward architecture. Standard backpropagation. Can become hard to tune for very complex tasks.</td>
+                <td>Fully connected layers (dense layers), feedforward propagation, activation functions (ReLU, Sigmoid), backpropagation.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">CNN</span><br>(Convolutional Neural Network)</td>
+                <td><strong>Computer Vision:</strong> Image classification, object detection, facial recognition, medical image analysis. Video processing.</td>
+                <td><strong>Deep to Very Deep:</strong> Designed to be deep to capture hierarchical features (e.g., edges -> shapes -> objects).</td>
+                <td><strong>Medium:</strong> Mature libraries exist (Keras/PyTorch). Designing efficient architectures and managing GPU resources can be challenging.</td>
+                <td>Convolutional layers (filters/kernels) for feature extraction, Pooling layers for downsampling (spatial invariance), weight sharing, local connectivity.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">RNN</span><br>(Recurrent Neural Network)</td>
+                <td><strong>Sequential Data:</strong> Time series prediction, simple natural language processing (NLP), speech recognition.</td>
+                <td><strong>Deep in Time:</strong> The depth refers to the number of time steps in the sequence it processes.</td>
+                <td><strong>Difficult:</strong> Suffers severely from the vanishing/exploding gradient problem, making long-term dependencies hard to learn.</td>
+                <td>Recurrent connections/Hidden States: Outputs from previous time steps are fed as inputs to the current step. Processes data sequentially.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">LSTM</span><br>(Long Short-Term Memory)</td>
+                <td><strong>Complex Sequential Data:</strong> Machine translation, language modeling, sentiment analysis, long-range time series forecasting.</td>
+                <td><strong>Deep in Time:</strong> Designed specifically to handle very long sequences where standard RNNs fail.</td>
+                <td><strong>Complex:</strong> More parameters than RNNs. Training is slower and requires careful tuning of hyperparameters.</td>
+                <td>A specialized RNN architecture with a Memory Cell and three Gates (Input, Output, Forget) that regulate information flow to solve the vanishing gradient problem.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">GANs</span><br>(Generative Adversarial Networks)</td>
+                <td><strong>Generative Tasks:</strong> Realistic image generation, image-to-image translation, style transfer, deepfakes, data augmentation.</td>
+                <td><strong>Deep (Dual Networks):</strong> Involves two deep networks (often CNNs) trained simultaneously.</td>
+                <td><strong>Very Difficult:</strong> Notoriously unstable training. Prone to mode collapse and non-convergence. Requires careful balancing of the two networks.</td>
+                <td>Adversarial Training: A zero-sum game between a Generator (creates fake data) and a Discriminator (tries to distinguish fake from real).</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">DRL</span><br>(Deep Reinforcement Learning)</td>
+                <td><strong>Decision Making & Control:</strong> Robotics, game playing (e.g., Chess, Go, Atari), autonomous vehicles, resource management.</td>
+                <td><strong>Deep (Policy/Value Networks):</strong> Uses deep neural networks (ANNs or CNNs) to approximate policies or value functions.</td>
+                <td><strong>Very Difficult:</strong> Requires setting up complex environments, designing reward functions (reward shaping), and dealing with unstable learning dynamics.</td>
+                <td>Agent-Environment Loop: Learning through trial and error based on States, Actions, and Rewards to maximize cumulative future reward.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">RBFNs</span><br>(Radial Basis Function Networks)</td>
+                <td>Function approximation, time series prediction, classification problems where data has distinct clusters.</td>
+                <td><strong>Shallow:</strong> Typically a three-layer architecture (Input -> RBF hidden layer -> Linear output layer).</td>
+                <td><strong>Medium:</strong> Often uses a hybrid training approach (unsupervised for centers, supervised for weights), which is relatively fast.</td>
+                <td>Uses Radial Basis Functions (e.g., Gaussian) as activation in the hidden layer to measure the distance of an input from a prototype center.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">DBNs</span><br>(Deep Belief Networks)</td>
+                <td>(Mostly historical importance now) Unsupervised feature extraction, pre-training for other deep networks, collaborative filtering.</td>
+                <td><strong>Deep Stack:</strong> Composed of multiple layers of stochastic latent variables.</td>
+                <td><strong>Difficult:</strong> Complex training process involving greedy layer-wise pre-training using Contrastive Divergence.</td>
+                <td>A stack of Restricted Boltzmann Machines (RBMs). Can act as both generative and discriminative models.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">Autoencoders</span></td>
+                <td><strong>Unsupervised Learning:</strong> Dimensionality reduction, denoising data, anomaly detection, image compression, feature learning.</td>
+                <td><strong>Moderate to Deep:</strong> Usually a symmetric, hourglass-shaped structure with multiple layers compressing and then expanding data.</td>
+                <td><strong>Medium:</strong> Conceptually simple, but tuning the "bottleneck" size and loss functions for specific tasks requires expertise.</td>
+                <td>Encoder-Decoder architecture: Compresses input into a lower-dimensional latent space (bottleneck) and then reconstructs the output from it.</td>
+            </tr>
+            <tr>
+                <td><span class="model-name">Transformers</span></td>
+                <td><strong>State-of-the-Art NLP:</strong> Machine translation (e.g., Google Translate), text generation (e.g., GPT), understanding (e.g., BERT). Also Computer Vision (ViTs).</td>
+                <td><strong>Very Deep:</strong> Highly scalable architectures composed of stacked encoder and/or decoder blocks.</td>
+                <td><strong>Difficult (to train from scratch):</strong> Requires massive datasets and computational power. Easier to fine-tune existing pre-trained models.</td>
+                <td>Self-Attention Mechanism: Weighs the importance of different parts of the input data simultaneously. Parallelization: Does not process data sequentially like RNNs. Positional Encoding.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
